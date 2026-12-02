@@ -78,6 +78,11 @@ export const NAVIGATION = [
             {
                 title: 'Global & Local Missions',
                 url: '/ministries#missions'
+            },
+            {
+                title: 'Lift Families',
+                url: 'https://stonybrookchurch.info/lift-families',
+                target: '_blank'
             }
         ]
     },
