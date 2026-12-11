@@ -8,47 +8,29 @@ import getLatestMessage from '@utils/getLatestMessage';
 import getLatestStream from '@utils/getLatestStream';
 import permalink from '@utils/permalink';
 import Home from '@layouts/Home.astro';
-import { DateTime } from 'luxon';
 
 const featuredPosts = await getFeaturedPosts();
 const latestMessage = await getLatestMessage();
 const publicEvents = await getLatestEvents(7, 'Public');
 const liveStream = await getLatestStream('live');
 
-// Springfield campus is moving from Wednesday evenings at the Community Center
-// to Sunday mornings at the Midwest Pickleball Club, launching October 4, 2026.
-const now = DateTime.local();
-const lastCommunityCenterService = DateTime.fromISO('2026-09-16', { zone: 'America/Chicago' }).endOf('day');
-const springfieldLaunchDate = DateTime.fromISO('2026-10-04', { zone: 'America/Chicago' });
-
-let springfieldCampus = null;
-if (now <= lastCommunityCenterService) {
-  springfieldCampus = {
-    name: 'Springfield Campus',
-    address: '104 Main St, Springfield, NE 68059',
-    times: 'Wednesdays at 6:30PM',
-    image: '/assets/uploads/campus-springfield.webp',
-    url: 'https://www.google.com/maps/dir/?api=1&destination=104+Main+St+Springfield+NE+68059'
-  };
-} else if (now >= springfieldLaunchDate) {
-  springfieldCampus = {
-    name: 'Springfield Campus',
-    address: '12125 S 156th St, Suite 101, Papillion, NE',
-    times: 'Sundays at 8:00AM',
-    image: '/assets/uploads/campus-pickleball-club.png',
-    url: 'https://www.google.com/maps/dir/?api=1&destination=12125+S+156th+St+Suite+101+Papillion+NE'
-  };
-}
-
 const campuses = [
   {
     name: 'Millard Campus',
     address: '14345 Y St, Omaha, NE 68137',
     times: 'Sundays at 9:00AM & 10:40AM',
-    image: '/assets/uploads/campus-millard.webp',
-    url: 'https://www.google.com/maps/dir/?api=1&destination=14345+Y+St+Omaha+NE+68137'
+    image: '/assets/uploads/campus/campus-millard.webp',
+    url: 'https://www.google.com/maps/dir/?api=1&destination=14345+Y+St+Omaha+NE+68137',
+    linkText: 'Get Directions'
   },
-  ...(springfieldCampus ? [springfieldCampus] : [])
+  {
+    name: 'ALTR Online Campus',
+    address: 'Streaming live on Twitch',
+    times: 'Sundays at 7:00PM',
+    image: '/assets/uploads/campus/campus-altr.webp',
+    url: '/online',
+    linkText: 'Watch Online'
+  }
 ];
 
 const upcomingEvent = {
@@ -212,7 +194,7 @@ const upcomingEvent = {
       <div class="section-title text-center">
         <span class="text-uppercase color-primary family-display" style="font-size: 0.85rem; letter-spacing: 0.15em;">Worship With Us</span>
         <h3 class="text-white family-display fw-400 mt-2">Join Us <span class="color-primary">On Location!</span></h3>
-        <p class="color-body-light-2">We are one church meeting in two locations. Join us for worship at a campus near you!</p>
+        <p class="color-body-light-2">We are one church with two campuses. Join us for worship in person or online!</p>
       </div>
       <div class="row g-4">
         {campuses.map((campus) =>
@@ -222,16 +204,11 @@ const upcomingEvent = {
                 <h4 class="mb-2">{campus.name}</h4>
                 <p class="mb-1">{campus.address}</p>
                 <p class="fw-600 mb-3">{campus.times}</p>
-                <a href={campus.url} target="_blank" class="button secondary">Get Directions <i class="far fa-arrow-right"></i></a>
+                <a href={campus.url} target="_blank" class="button secondary">{campus.linkText} <i class="far fa-arrow-right"></i></a>
               </div>
             </div>
           </div>
         )}
-      </div>
-      <div class="text-center mt-5">
-        <p class="color-body-light-2 mb-1">Can't join us in person?</p>
-        <p class="text-white mb-4">Join us online every Sunday at 7PM.</p>
-        <a href="/online" target="_blank" class="button primary">Watch Online <i class="fal fa-arrow-right"></i></a>
       </div>
     </div>
   </div>

@@ -2,7 +2,6 @@
 import { ADDRESS, SITE_TITLE } from '@consts';
 import { getNextDayOfWeek } from '@utils/getNextSunday';
 import FormattedDate from '@components/FormattedDate.astro';
-import {DateTime} from "luxon";
 
 export interface Props {
   image: string,
@@ -25,21 +24,7 @@ const sundayService: Service = {
   address: '14345 Y St, Omaha, NE 68137'
 };
 
-const wednesdayService: Service = {
-  title: 'Wednesday Service',
-  date: getNextDayOfWeek('Wednesday').toString(),
-  time: '6:30PM',
-  address: '104 Main St, Springfield, NE 68059'
-};
-
-const now = DateTime.local();
-
-// The Springfield Wednesday service ends after September 16, 2026, when that
-// campus moves to Sunday mornings (see src/pages/index.astro).
-const lastCommunityCenterService = DateTime.fromISO('2026-09-16', { zone: 'America/Chicago' }).endOf('day');
-const wednesdayServiceActive = now <= lastCommunityCenterService;
-
-const service: Service = (wednesdayServiceActive && now.weekday <= 3) ? wednesdayService : sundayService;
+const service: Service = sundayService;
 ---
 
 <div class="andro_hero style-3">
